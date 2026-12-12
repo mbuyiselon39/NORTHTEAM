@@ -25,6 +25,124 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+// NorthTeam overview dashboard: a restrained four-colour workspace summary.
+.northteam-dashboard
+  margin: 0 0 28px
+  padding: 24px
+  border: 1px solid var(--borderColor-default)
+  border-radius: 16px
+  background: var(--body-background)
+
+.northteam-dashboard__intro
+  margin-bottom: 20px
+
+  h2
+    margin: 4px 0 6px
+    color: var(--body-font-color)
+    font-size: 1.5rem
+    font-weight: 700
+    letter-spacing: -0.025em
+
+  p:last-child
+    margin: 0
+    color: var(--fgColor-muted)
+
+.northteam-dashboard__eyebrow
+  margin: 0
+  color: #059669
+  font-size: 0.7rem
+  font-weight: 700
+  letter-spacing: 0.12em
+
+.northteam-dashboard__shortcuts
+  display: grid
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+  gap: 12px
+
+.northteam-dashboard__shortcut
+  display: flex
+  min-height: 112px
+  align-items: flex-start
+  gap: 12px
+  padding: 16px
+  border: 1px solid transparent
+  border-radius: 12px
+  color: inherit
+  text-decoration: none
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease
+
+  &:hover,
+  &:focus-visible
+    transform: translateY(-2px)
+    border-color: var(--borderColor-default)
+    color: inherit
+    text-decoration: none
+    box-shadow: 0 8px 22px rgb(11 31 58 / 9%)
+
+  &:focus-visible
+    outline: 2px solid #059669
+    outline-offset: 3px
+
+.northteam-dashboard__shortcut--navy
+  background: #eef3f9
+
+.northteam-dashboard__shortcut--emerald
+  background: #e8f7f0
+
+.northteam-dashboard__shortcut--amber
+  background: #fff6e5
+
+.northteam-dashboard__shortcut--slate
+  background: #f0f2f5
+
+.northteam-dashboard__shortcut-icon
+  display: grid
+  width: 34px
+  height: 34px
+  flex: 0 0 34px
+  place-items: center
+  border-radius: 10px
+  background: rgb(255 255 255 / 78%)
+  color: #0b1f3a
+  font-size: 0.7rem
+  font-weight: 800
+
+.northteam-dashboard__shortcut-copy
+  display: flex
+  min-width: 0
+  flex: 1
+  flex-direction: column
+  gap: 5px
+
+  strong
+    color: #0b1f3a
+    font-size: 0.9rem
+    font-weight: 700
+
+  span
+    color: #465568
+    font-size: 0.78rem
+    line-height: 1.45
+
+.northteam-dashboard__shortcut-arrow
+  color: #0b1f3a
+  font-size: 1rem
+  font-weight: 700
+
+@media screen and (max-width: 1100px)
+  .northteam-dashboard__shortcuts
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+@media screen and (max-width: $breakpoint-sm)
+  .northteam-dashboard
+    padding: 16px
+
+  .northteam-dashboard__shortcuts
+    grid-template-columns: minmax(0, 1fr)
+
+  .northteam-dashboard__shortcut
+    min-height: 88px
+
 .my-page--container
   #right,
   #left
