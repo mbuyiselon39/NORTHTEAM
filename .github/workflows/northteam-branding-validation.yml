@@ -1,4 +1,4 @@
-name: NorthTeam branding validation
+name: NorthTeam branding and dashboard validation
 
 on:
   push:
@@ -13,6 +13,11 @@ on:
       - "config/locales/en.yml"
       - "db/migrate/*northteam*.rb"
       - "lib/open_project/custom_styles/*.rb"
+      - "modules/my_page/**"
+      - "frontend/src/global_styles/content/_my_page.sass"
+      - "COPYRIGHT"
+      - "LICENSE"
+      - "docs/NORTHTEAM-UPSTREAM.md"
       - ".github/workflows/northteam-branding-validation.yml"
   pull_request:
     branches:
@@ -22,8 +27,8 @@ permissions:
   contents: read
 
 jobs:
-  validate-branding:
-    name: Validate NorthTeam branding assets and syntax
+  validate-northteam:
+    name: Validate branding, dashboard templates and legal notices
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -45,18 +50,28 @@ jobs:
             /app/assets/images/northteam-favicon.svg
             /app/assets/images/icon_logo.svg
             /app/assets/images/icon_logo_white.svg
+            /modules/my_page/app/views/my/page/show.html.erb
+            /modules/my_page/config/locales/en.yml
+            /modules/my_page/spec/features/my/my_page_spec.rb
+            /modules/my_page/spec/features/my/my_page_navigation_spec.rb
+            /frontend/src/global_styles/content/_my_page.sass
+            /COPYRIGHT
+            /LICENSE
+            /docs/NORTHTEAM-UPSTREAM.md
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: .ruby-version
 
-      - name: Check changed Ruby files
+      - name: Check Ruby syntax
         run: |
           ruby -c db/migrate/20261212180000_set_northteam_application_title.rb
           ruby -c app/helpers/meta_tags_helper.rb
           ruby -c lib/open_project/custom_styles/design.rb
           ruby -c lib/open_project/custom_styles/color_themes.rb
+          ruby -c modules/my_page/spec/features/my/my_page_spec.rb
+          ruby -c modules/my_page/spec/features/my/my_page_navigation_spec.rb
 
       - name: Check ERB template syntax
         run: |
@@ -66,10 +81,12 @@ jobs:
               RubyVM::InstructionSequence.compile("def northteam_template_syntax_check;\n#{source}\nend")
               puts "ERB syntax OK: #{path}"
             end
-          ' app/views/common/_favicons.html.erb app/views/layouts/mailer.html.erb app/views/layouts/mailer.text.erb
+          ' app/views/common/_favicons.html.erb app/views/layouts/mailer.html.erb app/views/layouts/mailer.text.erb modules/my_page/app/views/my/page/show.html.erb
 
       - name: Validate English locale YAML
-        run: ruby -ryaml -e 'YAML.parse_file("config/locales/en.yml"); puts "Locale YAML syntax OK"'
+        run: |
+          ruby -ryaml -e 'YAML.parse_file("config/locales/en.yml"); puts "Core locale YAML syntax OK"'
+          ruby -ryaml -e 'YAML.parse_file("modules/my_page/config/locales/en.yml"); puts "Dashboard locale YAML syntax OK"'
 
       - name: Validate NorthTeam SVG assets
         run: |
@@ -88,6 +105,16 @@ jobs:
               ET.parse(asset)
               print(f"SVG OK: {asset}")
           PY
+
+      - name: Verify attribution and GPLv3 preservation
+        run: |
+          grep -q "Copyright (C) 2012-2026 the OpenProject GmbH" COPYRIGHT
+          grep -q "Copyright (C) 2010-2013 the ChiliProject Team" COPYRIGHT
+          grep -q "Copyright (C) 2006-2017  Jean-Philippe Lang" COPYRIGHT
+          grep -q "NorthTeam modification notice" COPYRIGHT
+          grep -q "GNU GENERAL PUBLIC LICENSE" LICENSE
+          grep -q "Version 3, 29 June 2007" LICENSE
+          grep -q "NorthTeam-specific modifications" docs/NORTHTEAM-UPSTREAM.md
 
       - name: Ensure built-in themes reference existing NorthTeam logos
         run: |
