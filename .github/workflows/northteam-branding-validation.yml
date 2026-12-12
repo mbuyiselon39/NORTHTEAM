@@ -78,7 +78,7 @@ jobs:
           ruby -rerb -e '
             ARGV.each do |path|
               source = ERB.new(File.read(path)).src
-              RubyVM::InstructionSequence.compile(source)
+              RubyVM::InstructionSequence.compile("def northteam_template_syntax_check\n#{source}\nend")
               puts "ERB syntax OK: #{path}"
             end
           ' app/views/common/_favicons.html.erb app/views/layouts/mailer.html.erb app/views/layouts/mailer.text.erb modules/my_page/app/views/my/page/show.html.erb
