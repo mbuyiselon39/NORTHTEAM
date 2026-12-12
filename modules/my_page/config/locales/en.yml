@@ -3,7 +3,18 @@ en:
   activerecord:
     models:
       grids/my_page:
-        one: "My page"
-        other: "My pages"
+        one: "Dashboard"
+        other: "Dashboards"
   my_page:
-    label: "My page"
+    label: "Dashboard"
+    overview_heading: "Workspace at a glance"
+    overview_description: "A clear overview of your projects, work packages and schedule."
+    quick_links:
+      projects: "Projects"
+      projects_description: "Browse the projects you can access."
+      work_packages: "Work packages"
+      work_packages_description: "Review tasks, milestones and delivery work."
+      calendar: "Calendar"
+      calendar_description: "See scheduled work across your projects."
+      widgets: "Your dashboard"
+      widgets_description: "Customise the widgets shown in your overview."
