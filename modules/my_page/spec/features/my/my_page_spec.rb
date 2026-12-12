@@ -102,6 +102,11 @@ RSpec.describe "My page",
   it "renders the default view, allows altering and saving" do
     global_html_title.expect_first_segment "Dashboard"
 
+    expect(page).to have_link("Projects", href: projects_path)
+    expect(page).to have_link("Work packages", href: work_packages_path)
+    expect(page).to have_link("Calendar", href: calendars_path)
+    expect(page).to have_link("Your dashboard", href: "#visible-grid")
+
     # Waits for the default view to be created
     my_page.expect_and_dismiss_all_toasters message: I18n.t("js.notice_successful_update")
 
