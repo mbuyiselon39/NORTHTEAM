@@ -7,4 +7,50 @@
   end
 %>
 
+<section class="northteam-dashboard" aria-labelledby="northteam-dashboard-overview-title">
+  <div class="northteam-dashboard__intro">
+    <p class="northteam-dashboard__eyebrow">NORTHTEAM WORKSPACE</p>
+    <h2 id="northteam-dashboard-overview-title"><%= t("my_page.overview_heading") %></h2>
+    <p><%= t("my_page.overview_description") %></p>
+  </div>
+
+  <nav class="northteam-dashboard__shortcuts" aria-label="Workspace shortcuts">
+    <%= link_to projects_path, class: "northteam-dashboard__shortcut northteam-dashboard__shortcut--navy" do %>
+      <span class="northteam-dashboard__shortcut-icon" aria-hidden="true">01</span>
+      <span class="northteam-dashboard__shortcut-copy">
+        <strong><%= t("my_page.quick_links.projects") %></strong>
+        <span><%= t("my_page.quick_links.projects_description") %></span>
+      </span>
+      <span class="northteam-dashboard__shortcut-arrow" aria-hidden="true">↗</span>
+    <% end %>
+
+    <%= link_to work_packages_path, class: "northteam-dashboard__shortcut northteam-dashboard__shortcut--emerald" do %>
+      <span class="northteam-dashboard__shortcut-icon" aria-hidden="true">02</span>
+      <span class="northteam-dashboard__shortcut-copy">
+        <strong><%= t("my_page.quick_links.work_packages") %></strong>
+        <span><%= t("my_page.quick_links.work_packages_description") %></span>
+      </span>
+      <span class="northteam-dashboard__shortcut-arrow" aria-hidden="true">↗</span>
+    <% end %>
+
+    <%= link_to calendars_path, class: "northteam-dashboard__shortcut northteam-dashboard__shortcut--amber" do %>
+      <span class="northteam-dashboard__shortcut-icon" aria-hidden="true">03</span>
+      <span class="northteam-dashboard__shortcut-copy">
+        <strong><%= t("my_page.quick_links.calendar") %></strong>
+        <span><%= t("my_page.quick_links.calendar_description") %></span>
+      </span>
+      <span class="northteam-dashboard__shortcut-arrow" aria-hidden="true">↗</span>
+    <% end %>
+
+    <%= link_to "#visible-grid", class: "northteam-dashboard__shortcut northteam-dashboard__shortcut--slate" do %>
+      <span class="northteam-dashboard__shortcut-icon" aria-hidden="true">04</span>
+      <span class="northteam-dashboard__shortcut-copy">
+        <strong><%= t("my_page.quick_links.widgets") %></strong>
+        <span><%= t("my_page.quick_links.widgets_description") %></span>
+      </span>
+      <span class="northteam-dashboard__shortcut-arrow" aria-hidden="true">↓</span>
+    <% end %>
+  </nav>
+</section>
+
 <%= angular_component_tag "opce-my-page" %>
