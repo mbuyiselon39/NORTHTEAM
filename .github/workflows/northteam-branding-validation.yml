@@ -113,7 +113,7 @@ jobs:
           grep -q "NorthTeam modification notice" COPYRIGHT
           grep -q "GNU GENERAL PUBLIC LICENSE" LICENSE
           grep -q "Version 3, 29 June 2007" LICENSE
-          grep -q "NorthTeam-specific modifications" docs/NORTHTEAM-UPSTREAM.md
+          grep -q "NorthTeam-specific changes" docs/NORTHTEAM-UPSTREAM.md
 
       - name: Ensure built-in themes reference existing NorthTeam logos
         run: |
