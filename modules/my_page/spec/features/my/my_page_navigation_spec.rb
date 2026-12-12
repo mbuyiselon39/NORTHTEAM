@@ -31,20 +31,20 @@ require "spec_helper"
 
 require_relative "../../support/pages/my/page"
 
-RSpec.describe "My page navigation" do
+RSpec.describe "Dashboard navigation" do
   shared_let(:user) { create(:user) }
 
   before do
     login_as user
   end
 
-  it "navigates from global menu to my page" do
+  it "navigates from global menu to the dashboard" do
     visit home_path
 
-    find("#main-menu #{test_selector('op-menu--item-action')}", text: "My page").click
+    find("#main-menu #{test_selector('op-menu--item-action')}", text: "Dashboard").click
 
     expect(page).to have_current_path "/my/page"
-    expect(page).to have_heading text: "My page"
+    expect(page).to have_heading text: "Dashboard"
     expect(page).to have_css("#main-menu #{test_selector('op-menu--item-action')}.selected")
   end
 end
