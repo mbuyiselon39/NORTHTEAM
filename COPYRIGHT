@@ -56,3 +56,21 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 along with this program; if not, see <https://www.gnu.org/licenses/>.
+
+---
+
+NorthTeam modification notice
+
+NorthTeam is an independent modified distribution based on the OpenProject
+codebase. NorthTeam-specific modifications and original NorthTeam branding
+contributions are Copyright (C) 2026 NorthTeam contributors, except where
+otherwise stated in the relevant source files or third-party notices.
+
+The original OpenProject GmbH, ChiliProject Team, Jean-Philippe Lang,
+OpenProject Foundation and other third-party copyright and attribution
+notices remain in force for the materials to which they apply. This notice
+does not replace, transfer or diminish any upstream or third-party rights.
+
+The modified distribution remains subject to the GNU General Public License
+version 3 as provided in the accompanying LICENSE file. See LICENSE and
+https://www.gnu.org/licenses/gpl-3.0.html for the complete licence terms.
