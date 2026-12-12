@@ -77,7 +77,7 @@ jobs:
         run: |
           ruby -rerb -e '
             ARGV.each do |path|
-              source = ERB.new(File.read(path)).src.sub(/\\A#coding:[^\\n]*\\n/, "").sub(/\\A;/, "")
+              source = ERB.new(File.read(path)).src.sub(/\A#coding:[^\n]*\n/, "").sub(/\A;/, "")
               RubyVM::InstructionSequence.compile("def northteam_template_syntax_check\n#{source}\nend")
               puts "ERB syntax OK: #{path}"
             end
